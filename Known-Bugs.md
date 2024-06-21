@@ -1,0 +1,2 @@
+# Crash because cis_nto produces no output
+**BUG**: cis_nto does not like basis sets containing the `*` character, thus, if you want to use Pople basis sets you need to replace all occurrences of `*` in the basis set file with something else
