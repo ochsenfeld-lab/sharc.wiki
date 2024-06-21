@@ -1,5 +1,3 @@
-# Installation
-
 ## Get all the code
 ```
 git clone https://gitlab.lrz.de/rdv/modified-sharc.git
