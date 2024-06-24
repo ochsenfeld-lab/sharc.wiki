@@ -47,4 +47,4 @@ mkdir TEST
 cd TEST
 $SHARC/tests.py
 ```
-Especially relevant are the tests `11~13`, these must pass (Different output length is OK), otherwise weird bugs will happen during the tutorial that are hard to find/fix.
+Especially relevant are the tests `11~13` (LVC_overlap, LVC_pysharc, LVC_pysharc_netcdf), these must pass (Different output length is OK), otherwise weird bugs will happen during the tutorial that are hard to find/fix.
