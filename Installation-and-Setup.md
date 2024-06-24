@@ -38,6 +38,34 @@ cmake .. -DF95ROOT=/opt/sw/libraries/intel-oneapi/2023/build/mkl/latest
 make
 ```
 
+## Check sharcvars.sh
+To run the test successfully, you might need to modify `sharcvars.sh`, such that everything is loaded correctly.
+It should look something like this
+```
+export SHARC_BASE=/home/mpeschel/COOX_implementation/sharc
+export SHARC=/home/mpeschel/COOX_implementation/sharc/bin
+export PYSHARC=/home/mpeschel/COOX_implementation/sharc/pysharc
+export SHARCLIB=/home/mpeschel/COOX_implementation/sharc/lib
+export ANACONDA=/opt/sw/libraries/conda-venvs/3.11.7/latest/env
+#source $ANACONDA/../../etc/profile.d/conda.sh
+#conda activate $ANACONDA
+export PYTHONPATH=$SHARCLIB:$PYSHARC:$PYTHONPATH
+export LD_LIBRARY_PATH=$SHARCLIB:$ANACONDA/lib:$ANACONDA/../../lib:$LD_LIBRARY_PATH
+export HOSTNAME=`hostname`
+unset MODULEPATH
+source /opt/sw/Modules/4.7.1/init/bash
+
+module load /opt/sw/Modules/4.7.1/modulefiles/icc/2023
+module load /opt/sw/Modules/4.7.1/modulefiles/mkl/2023
+module load /opt/sw/Modules/4.7.1/modulefiles/fermions/2024.05.06
+
+module load /opt/sw/Modules/4.7.1/modulefiles/conda-venvs/3.11.7-latest
+#module load /opt/sw/Modules/4.7.1/modulefiles/sharc/peschel-20240613
+module load /opt/sw/Modules/4.7.1/modulefiles/cis_nto/master-20240613
+
+export LD_PRELOAD=/opt/sw/libraries/conda-venvs/3.11.7/latest/env/lib/python3.11/site-packages/scipy/fft/_pocketfft/../../../../../libstdc++.so.6
+```
+
 ## Some Important Tests
 Run after compilation in the same environment
 ```
@@ -47,4 +75,4 @@ mkdir TEST
 cd TEST
 $SHARC/tests.py
 ```
-Especially relevant are the tests `11~13` (LVC_overlap, LVC_pysharc, LVC_pysharc_netcdf), these must pass (Different output length is OK), otherwise weird bugs will happen during the tutorial that are hard to find/fix.
+Especially relevant are the tests LVC_overlap, LVC_pysharc, and LVC_pysharc_netcdf. These must pass (Different output lengths are OK), otherwise, weird bugs will happen during the tutorial that are hard to find/fix. There is also a test for the FermiONs interface, FERMIONS_cis_nto, which should pass with small value deviations.
